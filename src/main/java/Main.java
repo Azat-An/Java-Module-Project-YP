@@ -8,19 +8,19 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Необходимо создать 3 автомобиля, с параметрами: название и скорость");
 
-        String oneNameAvto   = readName(scanner, 1);
-        int oneSpeedAvto = readSpeed(scanner, 1);
+        String oneNameAvto   = Tasks.readName(scanner, 1);
+        int oneSpeedAvto = Tasks.readSpeed(scanner, 1);
 
-        String twoNameAvto   = readName(scanner, 2);
-        int twoSpeedAvto = readSpeed(scanner, 2);
+        String twoNameAvto   = Tasks.readName(scanner, 2);
+        int twoSpeedAvto = Tasks.readSpeed(scanner, 2);
 
-        String threeNameAvto   = readName(scanner, 3);
-        int threeSpeedAvto = readSpeed(scanner, 3);
+        String threeNameAvto   = Tasks.readName(scanner, 3);
+        int threeSpeedAvto = Tasks.readSpeed(scanner, 3);
 
 
         System.out.println(String.format("Итоги: %s - скорость %d км/ч, %s - скорость %d км/ч, %s - скорость %d км/ч",oneNameAvto,oneSpeedAvto, twoNameAvto,twoSpeedAvto,threeNameAvto,threeSpeedAvto));
 
-        String lider = autoLider(oneNameAvto, oneSpeedAvto,
+        String lider = Tasks.autoLider(oneNameAvto, oneSpeedAvto,
                 twoNameAvto, twoSpeedAvto,
                 threeNameAvto, threeSpeedAvto);
 
@@ -29,6 +29,7 @@ public class Main {
         scanner.close();
     }
 
+    static class Tasks {
     static String readName(Scanner scanner, int number) {
         while (true) {
             System.out.println("— Введите название машины №" + number + ": ");
@@ -64,9 +65,9 @@ public class Main {
             lider = name2;
         }
         if (speed3 > maxSpeed) {
-            maxSpeed = speed3;
             lider = name3;
         }
         return lider;
+    }
     }
 }
