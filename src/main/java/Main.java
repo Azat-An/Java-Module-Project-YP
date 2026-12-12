@@ -8,29 +8,83 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Необходимо создать 3 автомобиля, с параметрами: название и скорость");
 
-        String oneNameAvto   = Tasks.readName(scanner, 1);
-        int oneSpeedAvto = Tasks.readSpeed(scanner, 1);
+        String name1 = Tasks.readName(scanner, 1);
+        int speed1 = Tasks.readSpeed(scanner, 1);
+        Car car1 = new Car(name1, speed1);
 
-        String twoNameAvto   = Tasks.readName(scanner, 2);
-        int twoSpeedAvto = Tasks.readSpeed(scanner, 2);
+        String name2 = Tasks.readName(scanner, 2);
+        int speed2 = Tasks.readSpeed(scanner, 2);
+        Car car2= new Car(name2, speed2);
 
-        String threeNameAvto   = Tasks.readName(scanner, 3);
-        int threeSpeedAvto = Tasks.readSpeed(scanner, 3);
+        String name3 = Tasks.readName(scanner, 3);
+        int speed3 = Tasks.readSpeed(scanner, 3);
+        Car car3= new Car(name3, speed3);
 
+        // Эта часть мне для диагностики (логирования)!
+        System.out.printf("Итоги: %s - скорость %d км/ч, %s - скорость %d км/ч, %s - скорость %d км/ч%n",
+                car1.getName(), car1.getSpeed(),
+                car2.getName(), car2.getSpeed(),
+                car3.getName(), car3.getSpeed());
 
-        System.out.println(String.format("Итоги: %s - скорость %d км/ч, %s - скорость %d км/ч, %s - скорость %d км/ч",oneNameAvto,oneSpeedAvto, twoNameAvto,twoSpeedAvto,threeNameAvto,threeSpeedAvto));
+        Race race = new Race(car1, car2, car3);
 
-        String lider = Tasks.autoLider(oneNameAvto, oneSpeedAvto,
-                twoNameAvto, twoSpeedAvto,
-                threeNameAvto, threeSpeedAvto);
+        Car lider = race.findLider();
 
         System.out.println("Самая быстрая машина: " + lider);
 
         scanner.close();
     }
+}
 
-    static class Tasks {
-    static String readName(Scanner scanner, int number) {
+class Car {
+    String name;
+    int speed;
+
+    public Car(String name, int speed) {
+        this.name = name;
+        this.speed = speed;
+    }
+
+    public String getName() {
+        return name;
+    }
+    public int getSpeed() {
+        return speed;
+    }
+
+    public  int getDistance() {
+        return 24*speed;
+    }
+    @Override
+    public String toString() {
+        return name;
+    }
+}
+
+class Race {
+    Car car1;
+    Car car2;
+    Car car3;
+
+    public Race(Car car1, Car car2, Car car3) {
+        this.car1 = car1;
+        this.car2 = car2;
+        this.car3 = car3;
+    }
+    public Car findLider() {
+        Car lider = car1;
+        if (car2.getDistance() > lider.getDistance()) {
+            lider = car2;
+        }
+        if (car3.getDistance() > lider.getDistance()) {
+            lider = car3;
+        }
+        return lider;
+    }
+}
+class Tasks {
+
+    public static String readName(Scanner scanner, int number) {
         while (true) {
             System.out.println("— Введите название машины №" + number + ": ");
             String name = scanner.nextLine().trim();
@@ -39,7 +93,7 @@ public class Main {
         }
     }
 
-    static int readSpeed(Scanner scanner, int number) {
+    public static int readSpeed(Scanner scanner, int number) {
         while (true) {
             System.out.println("— Введите скорость машины №" + number + " (0–250): ");
             try {
@@ -52,22 +106,5 @@ public class Main {
                 scanner.nextLine();
             }
         }
-    }
-
-    static String autoLider(String name1, int speed1,
-                            String name2, int speed2,
-                            String name3, int speed3) {
-        String lider = name1;
-        int maxSpeed = speed1;
-
-        if (speed2 > maxSpeed) {
-            maxSpeed = speed2;
-            lider = name2;
-        }
-        if (speed3 > maxSpeed) {
-            lider = name3;
-        }
-        return lider;
-    }
     }
 }
